@@ -35,14 +35,14 @@
 <p>All 54 metrics from the Short, in video order. Compare their shapes in the overlay, then inspect each series in its original units.</p>
 <section class="hero" aria-labelledby="overlay-heading">
 <h3 id="overlay-heading">All 54 at once</h3>
-<p>Each series is divided by its highest plotted value. Switch to calendar time to see which rises actually overlap. The Short selected rising series. The curves cover AI benchmarks, adoption, spending and other trends, and the plot makes no claim that AI caused them.</p>
-<div class="tools"><label>Horizontal axis <select id="axis"><option value="relative">Each series’ own time span</option><option value="calendar">Shared calendar time</option></select></label><label>Highlight <select id="focus"><option value="">All series</option></select></label></div>
+<p>The charts start in 1997, the year of Deep Blue, like the timeline above. A line begins later where its data does. Each series is divided by its highest plotted value. The Short selected rising series. The curves cover AI benchmarks, adoption, spending and other trends, and the plot makes no claim that AI caused them.</p>
+<div class="tools"><label>Horizontal axis <select id="axis"><option value="calendar">Calendar time from 1997</option><option value="relative">Each series’ own time span</option></select></label><label>Highlight <select id="focus"><option value="">All series</option></select></label></div>
 <canvas id="overlay" class="chart" role="img" aria-label="Overlay of 54 peak-normalized time series"></canvas>
 <p class="status" id="status" aria-live="polite"></p>
 </section>
 <details id="metric-charts"><summary>Explore all 54 individual charts</summary><div class="tools"><label>Find a metric <input id="query" type="search"></label><button id="download" type="button">Download plotted data (CSV)</button></div>
 <div class="grid" id="grid"></div></details>
-<footer><p id="source-note" class="source-note" role="status">Showing the saved Singularity Index sample while the current data loads.</p><p class="source-note">The overlay scales each series to its own peak. Individual charts show source units, with GPQA converted to attempts per dollar. Values from the Short reflect its publication snapshot.</p><p><a href="https://www.youtube.com/shorts/zZsmzIcK3q8">Watch the Short</a> · <a href="https://singularity-index.org/">Singularity Index</a> · <a href="https://singularity-index.org/api/v1/series">Full source data</a></p></footer>
+<footer><p id="source-note" class="source-note" role="status">Showing the saved Singularity Index sample while the current data loads.</p><p class="source-note">The overlay scales each series to its own peak. Individual charts show source units, with GPQA converted to attempts per dollar. Observations before 1997 are left out here and remain in the full source data. Values from the Short reflect its publication snapshot.</p><p><a href="https://www.youtube.com/shorts/zZsmzIcK3q8">Watch the Short</a> · <a href="https://singularity-index.org/">Singularity Index</a> · <a href="https://singularity-index.org/api/v1/series">Full source data</a></p></footer>
 <div id="tip" class="tip" hidden></div><script id="source" type="text/plain">
 1|master_125|METR coding horizon at 50% success|hours|36 seconds → 17 hours|1902:.0009 2005:.0024 2204:.00999 2311:.06742 2409:.33878 2506:1.99554 2604:17.413
 2|cve_published_fixedcna|Monthly CVE publications from 98 issuers|CVEs|1,087 → 6,769|0502:32 0707:34 0912:75 1205:304 1410:1113 1704:1065 1909:794 2202:974 2407:1068 2612:6517
@@ -246,6 +246,13 @@ addEventListener("resize",positionDetail);
 
 const section = document.getElementById('foothills');
 const byId = id => section.querySelector('#'+id);
+// Every chart starts in 1997, with Deep Blue, like the timeline. Earlier points only set where a line enters (lead).
+const START=Date.parse('1997-01-01T00:00:00Z');
+const frame=all=>{
+  const points=all.filter(p=>p.time>=START), before=all.filter(p=>p.time<START).at(-1), next=points[0];
+  const lead=before&&next?{time:START,value:before.value+(next.value-before.value)*(START-before.time)/(next.time-before.time)}:null;
+  return {points,lead,peak:Math.max(...points.map(p=>p.value))||1};
+};
 const data = byId('source').textContent.trim().split(/\r?\n/).map(row => {
   const [number,id,name,unit,video,raw] = row.split('|');
   const points = raw.split(' ').map(token => {
@@ -253,7 +260,7 @@ const data = byId('source').textContent.trim().split(/\r?\n/).map(row => {
     const date = key.length === 4 ? '20'+key.slice(0,2)+'-'+key.slice(2) : key;
     return {date,time:Date.parse(date+'-01T00:00:00Z'),value:id === 'master_119' ? 1000/Number(value) : Number(value)};
   });
-  return {number,id,name,unit,video,points,peak:Math.max(...points.map(p=>p.value))};
+  return {number,id,name,unit,video,...frame(points)};
 });
 const colors=['#ffd27b','#8ad9ff','#fff3e4','#eeb4ff','#a9e5ba','#ffa98d'];
 const fullNumber = new Intl.NumberFormat('en-US',{maximumSignificantDigits:6});
@@ -263,7 +270,6 @@ const showValue = (value,unit,short=false) => {
   return unit==='%' ? number+'%' : number+' '+unit;
 };
 const axis=byId('axis'), focus=byId('focus'), grid=byId('grid'), overlay=byId('overlay'), tip=byId('tip');
-let firstTime=Math.min(...data.map(s=>s.points[0].time));
 let lastTime=Math.max(...data.map(s=>s.points.at(-1).time));
 function tipAt(event, content){
   tip.textContent=content;
@@ -279,10 +285,10 @@ function plot(canvas, list, combined=false){
   const ctx=canvas.getContext('2d');
   ctx.scale(dpr,dpr); ctx.font='11px system-ui';
   const left=combined?51:6, right=w-12, top=10, bottom=h-24;
-  const shared=combined&&axis.value==='calendar';
+  const shared=!combined||axis.value==='calendar';
   const selected=combined&&list.find(s=>s.id===focus.value);
   const x=(p,s)=>{
-    const start=shared?firstTime:s.points[0].time;
+    const start=shared?START:(s.lead||s.points[0]).time;
     const end=shared?lastTime:s.points.at(-1).time;
     return left+(right-left)*(p.time-start)/(end-start||1);
   };
@@ -300,9 +306,10 @@ function plot(canvas, list, combined=false){
     ctx.globalAlpha=selected?(s===selected?1:.13):(combined?.55:1);
     ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=s===selected||!combined?2.5:1.3;
     ctx.beginPath();
+    if(s.lead)ctx.moveTo(x(s.lead,s),y(s.lead,s));
     s.points.forEach((p,i)=>{
       const px=x(p,s),py=y(p,s);
-      if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
+      if(i===0&&!s.lead)ctx.moveTo(px,py);else ctx.lineTo(px,py);
       if(!selected||s===selected)hits.push({px,py,s,p});
     });
     ctx.stroke();
@@ -311,9 +318,20 @@ function plot(canvas, list, combined=false){
     }
   }
   ctx.globalAlpha=1;ctx.fillStyle='#c5c8d1';
-  const a=combined?(shared?new Date(firstTime).getUTCFullYear():'Start of each series'):list[0].points[0].date;
-  const b=combined?(shared?new Date(lastTime).getUTCFullYear():'End of each series'):list[0].points.at(-1).date;
-  ctx.fillText(a,left,h-5);ctx.textAlign='right';ctx.fillText(b,right,h-5);
+  if(shared){
+    const place=time=>left+(right-left)*(time-START)/(lastTime-START);
+    const endYear=new Date(lastTime).getUTCFullYear();
+    ctx.fillText('1997',left,h-5);
+    ctx.textAlign='center';
+    for(let year=2005;year<endYear-2;year+=5){
+      const px=place(Date.UTC(year,0,1));
+      ctx.fillText(year,px,h-5);
+      ctx.strokeStyle='#353943';ctx.lineWidth=1;rule(px,bottom,px,bottom+4);
+    }
+    ctx.textAlign='right';ctx.fillText(endYear,right,h-5);
+  }else{
+    ctx.fillText('Start of each series',left,h-5);ctx.textAlign='right';ctx.fillText('End of each series',right,h-5);
+  }
   canvas.onpointermove=event=>{
     const rect=canvas.getBoundingClientRect(), px=event.clientX-rect.left, py=event.clientY-rect.top;
     let nearest, distance=Infinity;
@@ -351,7 +369,7 @@ function renderCards(){
     card.querySelector('.meta').append(' · ',source);
   }
   const canvas=card.querySelector('canvas');
-  canvas.setAttribute('aria-label',s.name+' over time');
+  canvas.setAttribute('aria-label',s.name+' since 1997');
   if(s.video){
     const note=document.createElement('p');note.className='clip';note.textContent='In the Short · '+s.video;
     canvas.after(note);
@@ -405,12 +423,12 @@ async function refreshSeries(){
         .filter(p=>Number.isFinite(p.value)&&p.status!=='forecast'&&(s.id!=='master_119'||p.value>0))
         .map(p=>({...p,time:Date.parse(p.date+'-01T00:00:00Z'),value:s.id==='master_119'?1000/p.value:p.value}))
         .filter(p=>Number.isFinite(p.time)).sort((a,b)=>a.time-b.time);
-      if(points.length<2)return null;
+      const framed=frame(points);
+      if(framed.points.length<2)return null;
       const url=typeof source.source==='string'&&/^https?:\/\//i.test(source.source)?source.source:null;
-      return {points,source:url,peak:Math.max(...points.map(p=>p.value))||1};
+      return {...framed,source:url};
     });
     updates.forEach((item,i)=>{if(item)Object.assign(data[i],item);});
-    firstTime=Math.min(...data.map(s=>s.points[0].time));
     lastTime=Math.max(...data.map(s=>s.points.at(-1).time));
     renderCards();
     redraw();
