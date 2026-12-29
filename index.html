@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Singularity Timeline</title><style>*{box-sizing:border-box}body{margin:0;background:#10151e;color:#eef3fb;font:16px/1.5 system-ui,sans-serif}main{max-width:920px;margin:auto;padding:44px clamp(14px,4vw,44px) 80px}h1{font-size:clamp(34px,7vw,64px);line-height:1.04;letter-spacing:-.055em;margin:0}header p{color:#bdcadc;margin:14px 0 28px}nav a{color:#ffd28b}section{margin-top:34px;scroll-margin:20px}h2{font-size:18px;color:#bdcadc;margin:0 0 12px}.timeline{list-style:none;margin:0;padding:0;--rail:104px;background:linear-gradient(#65809e,#65809e) var(--rail) 0/2px 100% no-repeat}.event{position:relative;display:grid;grid-template-columns:var(--rail) minmax(0,1fr);align-items:center;min-height:55px}.event time{font-size:12px;color:#c6d3e4;padding-right:13px;text-align:right;font-variant-numeric:tabular-nums}.event:before{content:"";width:9px;height:9px;border-radius:50%;background:#ffd28b;position:absolute;left:calc(var(--rail) - 3.5px);top:calc(50% - 4px)}.callout{position:relative;margin:4px 0 4px 24px;justify-self:start;max-width:100%;width:fit-content}.callout:before{content:"";position:absolute;left:-22px;top:50%;width:22px;height:1px;background:#65809e}button{position:relative;display:block;text-align:left;cursor:pointer;font:600 14px/1.35 system-ui;color:inherit;background:#212d3f;border:1px solid #47607e;border-radius:8px;padding:9px 12px}button:hover,button:focus-visible,button[aria-expanded=true]{border-color:#ffd28b;background:#2d4059}button:focus-visible,a:focus-visible{outline:2px solid #ffd28b;outline-offset:3px}.detail{position:fixed;z-index:3;width:min(445px,calc(100vw - 20px));max-height:min(60vh,440px);overflow:auto;background:#25354b;border:1px solid #8ea9cb;border-radius:10px;padding:14px 16px;box-shadow:0 10px 35px #000a}.detail p{margin:0 0 10px}.detail a{color:#ffda9e}.detail ul{margin:5px 0 8px;padding-left:20px}.detail li{margin:5px 0}@media(max-width:520px){.timeline{--rail:72px}.event time{font-size:11px;padding-right:9px}.callout{margin-left:14px}.callout:before{left:-12px;width:12px}}</style></head>
+<body><main><header><h1>Singularity Timeline</h1><p>Hover, focus, or tap a headline for the full entry and its sources. Dates are in order with spacing adjusted for readability.</p><nav aria-label="Timeline sections"><a href="#recent">Jump to 2026</a></nav></header><section id="earlier"><h2>1997–2025</h2><ol class="timeline"></ol></section><section id="recent"><h2>2026</h2><ol class="timeline"></ol></section></main><aside class="detail" id="event-detail" aria-label="Event details" hidden></aside><script>const entries = [["1997-05","Deep Blue beats Garry Kasparov","IBM’s computer wins a six-game rematch against the reigning world chess champion.","https://link.springer.com/chapter/10.1007/978-3-031-21448-6_2"],["2011-02","IBM Watson wins Jeopardy!","Watson beats Ken Jennings and Brad Rutter in the televised quiz show.","https://link.springer.com/chapter/10.1007/978-3-031-21448-6_2"],["2016-03","AlphaGo takes on Lee Sedol","DeepMind’s system faces one of the world’s leading Go players in a public match.","https://link.springer.com/article/10.1007/s44163-021-00009-x",["Google DeepMind","vFr3K2DORc8"]],["2017-06","Google researchers introduce the Transformer","The architecture goes on to underpin much of the generative AI boom.","https://research.google/pubs/attention-is-all-you-need/"],["2022-06","A Google engineer says LaMDA is sentient","Google rejects the claim and later fires the engineer. The conversations did not establish sentience.","https://www.yahoo.com/news/google-fires-software-engineer-claimed-021841293.html"],["2022-08","A Midjourney image wins a state fair prize","The Colorado State Fair award sparks debate over authorship and AI-generated art.","https://www.smithsonianmag.com/smart-news/artificial-intelligence-art-wins-colorado-state-fair-180980703/"],["2022-11","ChatGPT goes mainstream","An analyst estimate puts ChatGPT at 100 million monthly active users by January 2023, about two months after launch.","https://www.investing.com/news/world-news/chatgpt-sets-record-for-fastestgrowing-user-base--analyst-note-2993773"],["2023-03","GPT-4 scores near the top 10% on a simulated bar exam","OpenAI reported the result from a controlled evaluation.","https://openai.com/index/gpt-4-research/"],["2024-02","Sora’s text-to-video demos spread online","OpenAI shows generated videos up to a minute long.","https://openai.com/index/sora/",["OpenAI","HK6y8DAPN_0"]],["2024-09","OpenAI releases its o1 reasoning models","The models are designed to spend more time working through hard problems before answering.","https://www.reuters.com/technology/artificial-intelligence/openai-launches-new-series-ai-models-solve-hard-problems-2024-09-12/"],["2024-10","AlphaFold’s creators share the Nobel Prize in Chemistry","The award recognizes breakthroughs in protein structure prediction and computational protein design.","https://www.ebi.ac.uk/about/news/alphafold-wins-nobel-prize-chemistry-2024/"],["2025-01","DeepSeek R1 tops the U.S. App Store and shakes tech stocks","The Chinese model attracts global attention as Nvidia loses about $593 billion in market value in one day. The widely reported sub-$6 million figure referred to a DeepSeek-V3 training run.","https://finance.yahoo.com/news/openai-chief-altman-says-deepseeks-032219424.html"],["2025-03","Ghibli-style ChatGPT images flood social media","The image-generation trend reignites disputes over artistic style and copyright.","https://apnews.com/article/0f4cb487ec3042dd5b43ad47879b91f4"],["2025-08","GPT-5 launches, and ‘vibe coding’ enters the mainstream","OpenAI releases GPT-5 in August. Later that year Collins names ‘vibe coding’ its word of the year.","https://www.reuters.com/business/retail-consumer/openai-launches-gpt-5-ai-industry-seeks-return-investment-2025-08-07/"],["2026-01-30","OpenClaw and Moltbook go viral","An agent that can act through software and a social feed populated by bots attract widespread attention. Both channels covered the story on January 30.","https://www.reuters.com/business/openai-ceo-altman-dismisses-moltbook-likely-fad-backs-tech-behind-it-2026-02-03/",["Fireship","ssYt09bCgUY"],["Matthew Berman","-fmNzXTf7zA"]],["2026-02-05","Claude Opus 4.6 and GPT-5.3-Codex launch the same day","Anthropic and OpenAI release rival models. The following day both channels compare them, with software development and longer tasks at the center of the coverage.","https://newsletter.towardsai.net/p/tai-191-opus-46-and-codex-53-ship",["Greg Isenberg","gmSnQPzoYHA"],["WorldofAI","ulR5iC1oR8E"]],["2026-02-19","Google launches Gemini 3.1 Pro","Google rolls out an upgraded reasoning model across consumer and developer tools. Both channels cover it on launch day.","https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-1-pro/",["Sam Witteveen","IXexi2LoCfI"],["WorldofAI","_uQKI-NOCFg"]],["2026-04","Anthropic previews Claude Mythos","Anthropic limits access to a model whose cybersecurity capabilities draw scrutiny. AI Explained and 80,000 Hours publish separate analyses on April 8 and 10.","https://www.reuters.com/business/finance/what-do-we-know-about-anthropics-mythos-amid-rising-concerns-2026-04-20/",["AI Explained","txx6ec6MLNY"],["80,000 Hours","Tjw9K9mQp4I"]],["2026-04-23","OpenAI releases GPT-5.5","OpenAI emphasizes software development, knowledge work, and moving across tools during a task. Independent launch coverage accompanies OpenAI’s own demonstration.","https://openai.com/index/introducing-gpt-5-5/",["Tech Tales","1kJNH9lf_Vw"],["WorldofAI","v4M9hy_JY5E"],["OpenAI · developer demo","R3aUYJFVc6w"]],["2026-04-24","DeepSeek V4 debuts on Huawei-compatible chips","The launch adds a hardware competition angle to the model race. WorldofAI, Matthew Berman, and AI Search publish coverage between April 24 and 30.","https://www.reuters.com/world/china/deepseek-v4-chinese-ai-model-adapted-huawei-chips-2026-04-24/",["WorldofAI","eV3lAY77IpU"],["Matthew Berman","UV1WDNe4J5w"],["AI Search","XJUpuOBpT-4"]],["2026-05-28","Anthropic releases Claude Opus 4.8","Independent channels publish hands-on coverage on May 28 and 29, testing the new Opus release in practical workflows.","https://claude.com/changelog/claude-opus-4-8",["WorldofAI","MkzUPtYjgBY"],["Tristen O’Brien","JT-Q_qm6mgQ"]],["2026-06-09","Claude Fable 5 brings a guarded version of Mythos to the public","Reuters reports that Anthropic released Fable 5 with restrictions for risky uses. Anthropic’s June 9 announcement is followed by an independent analysis on June 10.","https://www.reuters.com/technology/anthropic-rolls-out-public-version-mythos-without-cybersecurity-capability-2026-06-09/",["Anthropic · announcement","Y9Wz2PV404E"],["AI Explained","haK1KoQWm18"]],["2026-09-03","OpenAI launches GPT-6 Astra","OpenAI introduces Astra amid growing scrutiny of agent safety. The vendor and two independent channels publish videos on launch day.","https://www.reuters.com/legal/litigation/openai-launches-new-astra-model-amid-growing-scrutiny-over-agents-safety-2026-09-03/",["Matthew Berman","xdXLzFzxA9Q"],["WorldofAI","gyArDlsWHQM"],["OpenAI · announcement","1QNsdr-Qx_I"]],["2026-09-22","Anthropic launches Claude Opus 5.5","Anthropic says the model approaches Fable 5.1 performance while costing less to run than its predecessor. Two independent breakdowns appear September 22–24.","https://www.reuters.com/business/anthropic-unveils-claude-opus-55-2026-09-22/",["Matthew Berman","OWu2kjKrRTA"],["AI Explained","R9momwXV9w4"]],["2026-11-18","Google introduces Gemini 4 Neon","Google positions Neon for software engineering, knowledge work, and science. Independent reviewers test it, and Google later posts examples of what its staff built.","https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",["WorldofAI","R0rXSJmymTc"],["Matthew Berman","OvaETEQqxDA"],["Google for Developers · demos","wr_RP850CIY"]],["2026-12-11","OpenAI releases GPT-6.3 Astra","Reuters reports that OpenAI is emphasizing longer autonomous work. The release gets a same-day vendor announcement and hands-on coverage, followed by a year-end analysis.","https://www.reuters.com/business/openai-unveils-gpt-63-astra-it-seeks-keep-pace-with-anthropic-2026-12-11/",["WorldofAI","ply7V4MUGlk"],["AI Explained","7GZkLqD6qJg"],["OpenAI · announcement","DqJv5m-Tr6s"]],["2026-12-28","Voice-operated computing gets a fresh showcase","The Financial Times reports that early adopters have been using OpenAI’s Skydive to control personal computers by voice. The timeline marks the reporting date.","https://www.ft.com/content/2041badc-7d50-419d-aa76-fa40c01d530a",["AI Explained","7GZkLqD6qJg"]]];
+const dayFormat = new Intl.DateTimeFormat("en-US",{month:"short",day:"numeric",timeZone:"UTC"});
+const monthFormat = new Intl.DateTimeFormat("en-US",{month:"short",year:"numeric",timeZone:"UTC"});
+const detail = document.querySelector(".detail");
+let active = null;
+let pinned = false;
+let closeTimer;
+function node(tag, label, parent) {
+  const element = document.createElement(tag);
+  element.textContent = label;
+  parent.append(element);
+  return element;
+}
+function link(label, url, parent) {
+  const anchor = node("a",label,parent);
+  anchor.href = url;
+  anchor.target = "_blank";
+  anchor.rel = "noopener noreferrer";
+}
+function closeDetail() {
+  clearTimeout(closeTimer);
+  if (active) active.setAttribute("aria-expanded","false");
+  active = null;
+  pinned = false;
+  detail.hidden = true;
+}
+function positionDetail() {
+  if (!active) return;
+  const rect = active.getBoundingClientRect();
+  const below = innerHeight - rect.bottom;
+  const above = rect.top;
+  const top = below >= detail.offsetHeight + 10 || below >= above
+    ? Math.min(rect.bottom+7, innerHeight-detail.offsetHeight-8)
+    : rect.top-detail.offsetHeight-7;
+  detail.style.top = Math.max(8,top) + "px";
+  detail.style.left = Math.max(10,Math.min(rect.left,innerWidth-detail.offsetWidth-10)) + "px";
+}
+function showDetail(button, entry) {
+  clearTimeout(closeTimer);
+  if (active && active !== button) closeDetail();
+  active = button;
+  button.setAttribute("aria-expanded","true");
+  const [, , summary, source, ...videos] = entry;
+  detail.replaceChildren();
+  node("p",summary,detail);
+  if (videos.length) {
+    node("strong","YouTube coverage",detail);
+    const list = node("ul","",detail);
+    for (const [channel,id] of videos) link(channel,"https://www.youtube.com/watch?v="+id,node("li","",list));
+  }
+  link("Read the source",source,detail);
+  detail.hidden = false;
+  positionDetail();
+}
+function scheduleClose() {
+  clearTimeout(closeTimer);
+  if (!pinned) closeTimer = setTimeout(closeDetail,250);
+}
+for (const entry of entries) {
+  const [date,title] = entry;
+  const current = date.startsWith("2026");
+  const list = document.querySelector(current ? "#recent ol" : "#earlier ol");
+  const item = node("li","",list);
+  item.className = "event";
+  const dateObject = new Date(date.length === 7 ? date+"-01" : date);
+  const time = node("time",(current && date.length === 10 ? dayFormat : monthFormat).format(dateObject),item);
+  time.dateTime = date;
+  const callout = node("div","",item);
+  callout.className = "callout";
+  const button = node("button",title,callout);
+  button.type = "button";
+  button.setAttribute("aria-controls","event-detail");
+  button.setAttribute("aria-expanded","false");
+  const reveal = () => showDetail(button,entry);
+  button.addEventListener("pointerenter", event => {
+    if (event.pointerType !== "touch" && !pinned) reveal();
+  });
+  button.addEventListener("pointerleave",scheduleClose);
+  button.addEventListener("focus", () => {
+    if (button.matches(":focus-visible")) reveal();
+  });
+  button.addEventListener("blur", event => {
+    if (active === button && !detail.contains(event.relatedTarget)) closeDetail();
+  });
+  button.addEventListener("click", () => {
+    if (pinned && active === button) closeDetail();
+    else { reveal(); pinned = true; }
+  });
+  button.addEventListener("keydown", event => {
+    if (event.key === "Tab" && !event.shiftKey && active === button) {
+      event.preventDefault();
+      pinned = true;
+      detail.querySelector("a").focus();
+    }
+  });
+}
+detail.addEventListener("pointerenter", () => clearTimeout(closeTimer));
+detail.addEventListener("pointerleave",scheduleClose);
+detail.addEventListener("focusout",event => {
+  if (!detail.contains(event.relatedTarget) && event.relatedTarget !== active) closeDetail();
+});
+document.addEventListener("pointerdown",event => {
+  if (!event.target.closest(".callout,.detail")) closeDetail();
+});
+document.addEventListener("keydown",event => {
+  if (event.key !== "Escape" || !active) return;
+  const button = active;
+  if (detail.contains(document.activeElement)) button.focus();
+  closeDetail();
+});
+addEventListener("scroll",positionDetail,{passive:true});
+addEventListener("resize",positionDetail);
+</script></body></html>
